@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Gift, Recycle, Search, ShieldCheck } from 'lucide-react';
+import { resolveImageUrl } from '../services/apiClient';
 
 const HOW_IT_WORKS = [
   {
@@ -73,22 +74,22 @@ export default function LandingPage() {
           <div className="relative rounded-3xl border border-stone-200 bg-white p-6 shadow-xl shadow-stone-900/5">
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-2xl bg-emerald-50 p-4">
-                <img src="/images/coffee-table.svg" alt="Oak Coffee Table" className="h-28 w-full object-contain" />
+                <img src={resolveImageUrl('/images/coffee-table.svg')} alt="Oak Coffee Table" className="h-28 w-full object-contain" />
                 <p className="mt-2 text-xs font-bold text-forest-900">Furniture</p>
                 <p className="text-[11px] text-stone-500">Like New · Free</p>
               </div>
               <div className="rounded-2xl bg-amber-50 p-4">
-                <img src="/images/floor-lamp.svg" alt="Arched Floor Lamp" className="h-28 w-full object-contain" />
+                <img src={resolveImageUrl('/images/floor-lamp.svg')} alt="Arched Floor Lamp" className="h-28 w-full object-contain" />
                 <p className="mt-2 text-xs font-bold text-amber-900">Home Decor</p>
                 <p className="text-[11px] text-stone-500">Like New · Free</p>
               </div>
               <div className="rounded-2xl bg-sky-50 p-4">
-                <img src="/images/monitor.svg" alt="IPS Monitor" className="h-28 w-full object-contain" />
+                <img src={resolveImageUrl('/images/monitor.svg')} alt="IPS Monitor" className="h-28 w-full object-contain" />
                 <p className="mt-2 text-xs font-bold text-sky-900">Electronics</p>
                 <p className="text-[11px] text-stone-500">Like New · Free</p>
               </div>
               <div className="rounded-2xl bg-orange-50 p-4">
-                <img src="/images/kettle.svg" alt="Pour-Over Kettle" className="h-28 w-full object-contain" />
+                <img src={resolveImageUrl('/images/kettle.svg')} alt="Pour-Over Kettle" className="h-28 w-full object-contain" />
                 <p className="mt-2 text-xs font-bold text-orange-900">Kitchen</p>
                 <p className="text-[11px] text-stone-500">Like New · Free</p>
               </div>
