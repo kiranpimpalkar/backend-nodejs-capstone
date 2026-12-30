@@ -4,7 +4,9 @@ const path = require('path');
 const multer = require('multer');
 const { AppError } = require('./errorMiddleware');
 
-const UPLOAD_DIR = path.join(__dirname, '..', 'public', 'images');
+const UPLOAD_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, '..', 'public', 'images');
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_MIME_TYPES = new Map([
   ['image/jpeg', '.jpg'],

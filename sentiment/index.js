@@ -56,6 +56,14 @@ function createApp() {
   app.use(express.json({ limit: '64kb' }));
   app.use(pinoHttp({ logger }));
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'secondchance-sentiment',
+      endpoints: ['GET /health', 'POST /sentiment'],
+    });
+  });
+
   app.get('/health', (_req, res) => {
     res.status(200).json({ status: 'ok', service: 'secondchance-sentiment' });
   });
@@ -96,4 +104,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, SentimentAnalyzerService };
+module.exports = app;
+module.exports.app = app;
+module.exports.SentimentAnalyzerService = SentimentAnalyzerService;
