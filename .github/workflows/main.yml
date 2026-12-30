@@ -1,0 +1,94 @@
+name: SecondChance CI/CD Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-test-and-docker:
+    name: Lint, Test, Build, and Containerize
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      NODE_ENV: test
+      MONGO_URL: mongodb://127.0.0.1:27017
+      MONGO_DB: secondChance_ci
+      JWT_SECRET: ci-ephemeral-signing-secret-change-in-prod
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: |
+            secondChance-backend/package-lock.json
+            sentiment/package-lock.json
+            secondChance-frontend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: secondChance-backend
+        run: npm ci
+
+      - name: Lint backend code
+        working-directory: secondChance-backend
+        run: npm run lint
+
+      - name: Run backend unit and integration tests
+        working-directory: secondChance-backend
+        run: npm test
+
+      - name: Install sentiment service dependencies
+        working-directory: sentiment
+        run: npm ci
+
+      - name: Lint sentiment service code
+        working-directory: sentiment
+        run: npm run lint
+
+      - name: Run sentiment service tests
+        working-directory: sentiment
+        run: npm test
+
+      - name: Install frontend dependencies
+        working-directory: secondChance-frontend
+        run: npm ci
+
+      - name: Run frontend unit tests
+        working-directory: secondChance-frontend
+        run: npm test
+
+      - name: Build frontend production bundle
+        working-directory: secondChance-frontend
+        run: npm run build
+
+      - name: Build sentiment Docker image
+        run: docker build -t secondchance-sentiment:ci ./sentiment
+
+      - name: Build backend Docker image
+        run: docker build -t secondchance-backend:ci ./secondChance-backend
+
+      - name: Build frontend Docker image
+        run: docker build -t secondchance-frontend:ci ./secondChance-frontend
+
+      - name: Verify CI/CD pipeline summary
+        run: |
+          echo "All SecondChance CI/CD checks passed successfully."
+          echo "Services verified: sentiment, secondchance-backend, secondchance-frontend"
+          docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}" | grep secondchance

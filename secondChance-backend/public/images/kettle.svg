@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Pour-Over Kettle">
+  <rect width="320" height="240" fill="#fff7ed"/>
+  <circle cx="275" cy="40" r="60" fill="#ea580c" opacity="0.10"/>
+  <circle cx="40" cy="215" r="55" fill="#ea580c" opacity="0.08"/>
+  <path d="M120 185 L128 110 H192 L200 185 Z" fill="#cbd5e1" stroke="#475569" stroke-width="4"/><rect x="126" y="102" width="68" height="10" rx="4" fill="#475569"/><circle cx="160" cy="96" r="7" fill="#334155"/><path d="M196 130 Q235 125 225 170 Q218 188 199 178" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/><path d="M124 166 Q94 150 92 108" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+  <text x="160" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#7c2d12">Kitchen</text>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "secondchance-sentiment",
+  "version": "1.0.0",
+  "description": "Sentiment analysis microservice for SecondChance item reviews using natural",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "lint": "eslint .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "natural": "^8.0.1",
+    "pino": "^9.6.0",
+    "pino-http": "^10.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "eslint": "^9.22.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

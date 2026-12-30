@@ -1,0 +1,67 @@
+services:
+  sentiment:
+    build:
+      context: ./sentiment
+    container_name: secondchance-sentiment
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  secondchance-backend:
+    build:
+      context: ./secondChance-backend
+    container_name: secondchance-backend
+    depends_on:
+      sentiment:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3060
+      MONGO_URL: ${MONGO_URL}
+      MONGO_DB: ${MONGO_DB:-secondChance}
+      JWT_SECRET: ${JWT_SECRET}
+      SENTIMENT_URL: http://sentiment:3000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080,http://localhost:5173}
+    ports:
+      - "3060:3060"
+    volumes:
+      - uploaded_images:/app/public/images/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3060/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  secondchance-frontend:
+    build:
+      context: ./secondChance-frontend
+    container_name: secondchance-frontend
+    depends_on:
+      secondchance-backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: secondchance-mongo
+    profiles: ["local-mongo"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  uploaded_images:
+  mongo_data:

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Terracotta Planters">
+  <rect width="320" height="240" fill="#fff7ed"/>
+  <circle cx="275" cy="40" r="60" fill="#ea580c" opacity="0.10"/>
+  <circle cx="40" cy="215" r="55" fill="#ea580c" opacity="0.08"/>
+  <path d="M84 146 H128 L122 190 H90 Z" fill="#c2410c"/><path d="M136 128 H184 L176 190 H144 Z" fill="#ea580c"/><path d="M192 152 H234 L228 190 H198 Z" fill="#fb923c"/><circle cx="106" cy="130" r="14" fill="#16a34a"/><ellipse cx="160" cy="108" rx="16" ry="22" fill="#15803d"/><circle cx="213" cy="138" r="11" fill="#22c55e"/>
+  <text x="160" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#9a3412">Home Decor</text>
+</svg>
