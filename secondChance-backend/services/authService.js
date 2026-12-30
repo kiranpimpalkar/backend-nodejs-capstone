@@ -16,6 +16,7 @@ function toSafeUser(userDoc) {
   return {
     id: userDoc._id.toString(),
     email: userDoc.email,
+    userEmail: userDoc.email,
     firstName: userDoc.firstName,
     lastName: userDoc.lastName,
     userName: userDoc.firstName,

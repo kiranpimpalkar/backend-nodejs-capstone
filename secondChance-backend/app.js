@@ -68,6 +68,9 @@ function createApp() {
         'POST /api/secondchance/auth/register',
         'POST /api/secondchance/auth/login',
         'PUT /api/secondchance/auth/update',
+        'POST /api/auth/register',
+        'POST /api/auth/login',
+        'PUT /api/auth/update',
       ],
     });
   });
@@ -81,6 +84,8 @@ function createApp() {
   app.use('/api/secondchance/items', secondChanceItemsRoutes);
   app.use('/api/secondchance/search', searchRoutes);
   app.use('/api/secondchance/auth', authRoutes);
+  // Alias supporting /api/auth/* routes alongside /api/secondchance/auth/*
+  app.use('/api/auth', authRoutes);
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

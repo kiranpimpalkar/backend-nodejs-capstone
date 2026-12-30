@@ -97,10 +97,10 @@ Nginx is **only** used by Docker Compose. To deploy the frontend on Vercel:
 | `POST` | `/api/secondchance/items/:id/reviews` | Yes | Add a sentiment-analyzed review |
 | `DELETE` | `/api/secondchance/items/:id` | Yes | Delete an item by `id` |
 | `GET` | `/api/secondchance/search` | No | Filter items by `category`, `condition`, `age_years`, `name` |
-| `POST` | `/api/secondchance/auth/register` | No | Register a new user and return JWT |
-| `POST` | `/api/secondchance/auth/login` | No | Authenticate user and return JWT |
-| `PUT` | `/api/secondchance/auth/update` | Yes | Update logged-in user's profile |
-| `GET` | `/api/secondchance/auth/me` | Yes | Verify and return current session user |
+| `POST` | `/api/secondchance/auth/register` *(alias: `/api/auth/register`)* | No | Register a new user and return JWT |
+| `POST` | `/api/secondchance/auth/login` *(alias: `/api/auth/login`)* | No | Authenticate user and return JWT |
+| `PUT` | `/api/secondchance/auth/update` *(alias: `/api/auth/update`)* | Yes | Update logged-in user's profile |
+| `GET` | `/api/secondchance/auth/me` *(alias: `/api/auth/me`)* | Yes | Verify and return current session user |
 
 ---
 
@@ -108,15 +108,15 @@ Nginx is **only** used by Docker Compose. To deploy the frontend on Vercel:
 
 | Task | Artifact / File |
 |---|---|
-| Task 1 (2 pts) | [`user-story.md`](https://github.com/kiranpimpalkar/secondchance-capstone/blob/main/user-story.md) |
-| Task 2 (4 pts) | [GitHub Issues](https://github.com/kiranpimpalkar/secondchance-capstone/issues) & `submissions/github_issues.png` |
+| Task 1 (2 pts) | [`user-story.md`](https://github.com/kiranpimpalkar/backend-nodejs-capstone/blob/main/user-story.md) |
+| Task 2 (4 pts) | [GitHub Issues](https://github.com/kiranpimpalkar/backend-nodejs-capstone/issues) & `submissions/userstories.png` |
 | Task 3 (2 pts) | `submissions/inserted_items` |
-| Task 4 (2 pts) | [`secondChance-backend/models/db.js`](https://github.com/kiranpimpalkar/secondchance-capstone/blob/main/secondChance-backend/models/db.js) |
-| Task 5 (8 pts) | [`secondChance-backend/routes/secondChanceItemsRoutes.js`](https://github.com/kiranpimpalkar/secondchance-capstone/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) |
-| Task 6 (2 pts) | [`secondChance-backend/routes/searchRoutes.js`](https://github.com/kiranpimpalkar/secondchance-capstone/blob/main/secondChance-backend/routes/searchRoutes.js) |
-| Task 7 (2 pts) | [`secondChance-backend/app.js`](https://github.com/kiranpimpalkar/secondchance-capstone/blob/main/secondChance-backend/app.js) |
-| Task 8 (2 pts) | [`sentiment/index.js`](https://github.com/kiranpimpalkar/secondchance-capstone/blob/main/sentiment/index.js) |
-| Task 9 (2 pts) | [`secondChance-backend/routes/authRoutes.js`](https://github.com/kiranpimpalkar/secondchance-capstone/blob/main/secondChance-backend/routes/authRoutes.js) |
+| Task 4 (2 pts) | [`secondChance-backend/models/db.js`](https://github.com/kiranpimpalkar/backend-nodejs-capstone/blob/main/secondChance-backend/models/db.js) |
+| Task 5 (8 pts) | [`secondChance-backend/routes/secondChanceItemsRoutes.js`](https://github.com/kiranpimpalkar/backend-nodejs-capstone/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) |
+| Task 6 (2 pts) | [`secondChance-backend/routes/searchRoutes.js`](https://github.com/kiranpimpalkar/backend-nodejs-capstone/blob/main/secondChance-backend/routes/searchRoutes.js) |
+| Task 7 (2 pts) | [`secondChance-backend/app.js`](https://github.com/kiranpimpalkar/backend-nodejs-capstone/blob/main/secondChance-backend/app.js) |
+| Task 8 (2 pts) | [`sentiment/index.js`](https://github.com/kiranpimpalkar/backend-nodejs-capstone/blob/main/sentiment/index.js) |
+| Task 9 (2 pts) | [`secondChance-backend/routes/authRoutes.js`](https://github.com/kiranpimpalkar/backend-nodejs-capstone/blob/main/secondChance-backend/routes/authRoutes.js) |
 | Task 10 (2 pts) | `submissions/deployed_landingpage.png` |
 | Task 11 (2 pts) | `submissions/mainpage` |
 | Task 12 (2 pts) | `submissions/register` |

@@ -107,4 +107,28 @@ describe('Authentication Routes (/api/secondchance/auth)', () => {
     expect(meRes.body.firstName).toBe('New');
     expect(meRes.body.lastName).toBe('Member');
   });
+
+  test('supports /api/auth/register and /api/auth/login aliases with userName and userEmail', async () => {
+    const registerRes = await request(app).post('/api/auth/register').send({
+      email: 'alias.demo@example.com',
+      password: 'StrongPassword123!',
+      firstName: 'Alias',
+      lastName: 'Demo',
+    });
+
+    expect(registerRes.status).toBe(201);
+    expect(registerRes.body.authtoken).toBeTruthy();
+    expect(registerRes.body.userName).toBe('Alias');
+    expect(registerRes.body.userEmail).toBe('alias.demo@example.com');
+
+    const loginRes = await request(app).post('/api/auth/login').send({
+      email: 'alias.demo@example.com',
+      password: 'StrongPassword123!',
+    });
+
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.body.authtoken).toBeTruthy();
+    expect(loginRes.body.userName).toBe('Alias');
+    expect(loginRes.body.userEmail).toBe('alias.demo@example.com');
+  });
 });
