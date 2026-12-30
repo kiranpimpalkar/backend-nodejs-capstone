@@ -55,6 +55,23 @@ function createApp() {
   // Serve item images statically
   app.use('/images', express.static(path.join(__dirname, 'public', 'images')));
 
+  // Root status endpoint
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'secondchance-backend',
+      endpoints: [
+        'GET /health',
+        'GET /api/secondchance/items',
+        'GET /api/secondchance/items/:id',
+        'GET /api/secondchance/search',
+        'POST /api/secondchance/auth/register',
+        'POST /api/secondchance/auth/login',
+        'PUT /api/secondchance/auth/update',
+      ],
+    });
+  });
+
   // Health probe for Docker and orchestrators
   app.get('/health', (_req, res) => {
     res.status(200).json({ status: 'ok', service: 'secondchance-backend' });

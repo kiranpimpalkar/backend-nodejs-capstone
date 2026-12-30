@@ -65,6 +65,14 @@ describe('SecondChance Items Routes', () => {
     }
   });
 
+  test('GET / returns ok status and API endpoints list', async () => {
+    const res = await request(app).get('/');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
+    expect(res.body.service).toBe('secondchance-backend');
+    expect(Array.isArray(res.body.endpoints)).toBe(true);
+  });
+
   test('GET /api/secondchance/items returns all items', async () => {
     const res = await request(app).get('/api/secondchance/items');
     expect(res.status).toBe(200);
